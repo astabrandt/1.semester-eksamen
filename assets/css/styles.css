@@ -62,9 +62,9 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .js main > section.is-visible, .js main > article.is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
 .js .index-main > section { opacity: 1; transform: none; }
 
-.landing { overflow-x: clip; }
-.hero { min-height: min(815px, max(520px, calc(100svh - 108px))); max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 15vw; align-items: end; }
-.hero-title { margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(170px, 23.6vw, var(--type-display-2-size)); line-height: normal; font-weight: 700; letter-spacing: 0; }
+.landing { overflow-x: clip; margin-right: 80px;}
+..hero { min-height: min(815px, max(520px, calc(100svh - 108px))); max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 15vw; align-items: end; }
+.hero-title { margin: 0; writing-mode: vertical-rl; transform: rotate(0deg); font-size: clamp(170px, 23.6vw, var(--type-display-2-size)); line-height: normal; font-weight: 700; letter-spacing: 0; }
 .hero-copy { align-self: end; text-align: right; padding-bottom: 0; }
 .hero-name { margin: 0; font-size: clamp(48px, 6.65vw, 96px); line-height: 98px; font-weight: 400; color: transparent; }
 .hero-copy h2 { margin: 16px 0 147px; font-size: clamp(24px, 2.22vw, var(--type-body-large-size)); line-height: var(--type-body-large-line-height); font-weight: 400; color: transparent; }
