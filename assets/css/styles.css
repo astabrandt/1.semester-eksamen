@@ -175,9 +175,9 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-gallery .split img { height: 619px; }
 .project-copytext { max-width: 850px; margin: 80px auto; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
 
-.about-main { width: 100%; max-width: 1440px; margin: 0 auto; padding: 108px var(--gutter) 80px; }
+.about-main { width: 100%; max-width: 1440px; margin: 0 auto; padding: 108px var(--gutter) 0px; }
 .about-hero { min-height: 642px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.about-word { writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(140px, 16.45vw, var(--type-display-1-size)); line-height: var(--type-display-1-line-height); font-weight: 700; }
+.about-word { writing-mode: vertical-rl; transform: rotate(0deg); font-size: clamp(140px, 16.45vw, var(--type-display-1-size)); line-height: 0.8; font-weight: 700; margin-left: 0; }
 .about-name { align-self: end; font: italic clamp(120px, 16.5vw, var(--type-display-playfair-size))/var(--type-display-playfair-line-height) var(--font-playfair); }
 @keyframes about-word-enter {
   0% { opacity: .2; translate: -268px 0; }
