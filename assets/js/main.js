@@ -1,0 +1,120 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const sections = document.querySelectorAll('main > section, main > article, .index-project');
+  if (!('IntersectionObserver' in window)) {
+    sections.forEach((section) => section.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          instance.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  document.querySelectorAll('.menu-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const header = toggle.closest('.site-header');
+      const open = header.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.visually-hidden').textContent = open ? 'Close navigation' : 'Open navigation';
+    });
+  });
+  document.querySelectorAll('.site-header nav a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const header = link.closest('.site-header');
+      const toggle = header.querySelector('.menu-toggle');
+      header.classList.remove('nav-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle && !reduceMotion) {
+    const loop = window.matchMedia('(max-width: 760px)').matches;
+    const runSpring = () => {
+      const start = performance.now();
+      let position = 1.2;
+      let velocity = 0;
+      let lastStep = start;
+      const frame = (now) => {
+        const elapsed = Math.min((now - start) / 1000, 2.5);
+        const stepCount = Math.max(1, Math.floor((now - lastStep) / 8.333));
+        for (let i = 0; i < stepCount; i += 1) {
+          const acceleration = (80 * (1 - position)) - (20 * velocity);
+          velocity += acceleration / 120;
+          position += velocity / 120;
+        }
+        lastStep = now;
+        const progress = Math.min(1, elapsed / 2.5);
+        heroTitle.style.opacity = String(0.2 + (0.8 * progress));
+        heroTitle.style.filter = `blur(${60 * (1 - progress)}px)`;
+        heroTitle.style.scale = String(position);
+        if (elapsed < 2.5) requestAnimationFrame(frame);
+        else if (loop) window.setTimeout(runSpring, 2500);
+      };
+      requestAnimationFrame(frame);
+    };
+    runSpring();
+  }
+
+  const worksScroll = document.querySelector('[data-selected-works-scroll]');
+  if (!worksScroll || reduceMotion) return;
+  const panel = worksScroll.querySelector('.selected-works');
+  const selected = worksScroll.querySelector('.works-selected');
+  const word = worksScroll.querySelector('.works-word');
+  const cards = [...worksScroll.querySelectorAll('.work-card')];
+  let framePending = false;
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const interpolate = (from, to, progress) => from + ((to - from) * progress);
+  const setPosition = (element, values, progress, scale) => {
+    element.style.left = `${interpolate(values.start[0], values.end[0], progress) * scale}px`;
+    element.style.top = `${interpolate(values.start[1], values.end[1], progress) * scale}px`;
+    element.style.width = `${interpolate(values.start[2], values.end[2], progress) * scale}px`;
+    element.style.height = `${interpolate(values.start[2], values.end[2], progress) * scale}px`;
+    element.style.borderRadius = `${interpolate(values.start[3], values.end[3], progress) * scale}px`;
+  };
+  const updateWorks = () => {
+    framePending = false;
+    const range = Math.max(1, worksScroll.offsetHeight - window.innerHeight);
+    const progress = clamp(-worksScroll.getBoundingClientRect().top / range, 0, 1);
+    const mobile = window.innerWidth <= 760;
+    const scale = panel.clientWidth / (mobile ? 402 : 1440);
+    if (mobile) {
+      selected.style.left = `${24 * scale}px`;
+      selected.style.top = `${interpolate(88, 48, progress) * scale}px`;
+      word.style.left = `${260 * scale}px`;
+      word.style.top = `${interpolate(24, 48, progress) * scale}px`;
+      const states = [
+        { start: [178, 178, 144, 72], end: [24, 547, 342, 0] },
+        { start: [24, 593, 166, 83], end: [24, 169, 342, 0] },
+        { start: [266, 394, 112, 56], end: [24, 923, 342, 0] },
+      ];
+      cards.forEach((card, index) => setPosition(card, states[index], progress, scale));
+    } else {
+      const desktopScale = panel.clientWidth / 1440;
+      selected.style.left = `${80 * desktopScale}px`;
+      selected.style.top = `${interpolate(170, 112, progress) * desktopScale}px`;
+      word.style.left = `${(0.75 * panel.clientWidth) + (2 * desktopScale)}px`;
+      word.style.top = `${interpolate(0, 112, progress) * desktopScale}px`;
+      const states = [
+        { start: [-82, 544, 413, 207], end: [80, 375, 413, 0] },
+        { start: [629, -36, 304, 152], end: [517, 375, 413, 0] },
+        { start: [1143, 396, 259, 130], end: [952, 375, 413, 0] },
+      ];
+      cards.forEach((card, index) => setPosition(card, states[index], progress, desktopScale));
+    }
+  };
+  const requestUpdate = () => {
+    if (!framePending) {
+      framePending = true;
+      requestAnimationFrame(updateWorks);
+    }
+  };
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  updateWorks();
+});
