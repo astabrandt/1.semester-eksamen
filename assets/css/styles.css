@@ -132,11 +132,53 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .contact-info span:first-child { flex: 0 0 250px; }
 .contact-info a { flex: 0 0 372px; }
 .contact-info span:last-child { flex: 0 0 247px; }
-.site-footer { width: 100%; max-width: 1920px; margin: 0 auto; padding: 160px var(--gutter) 80px; }
-.footer-title { margin: 0; font-size: clamp(92px, 16.45vw, var(--type-display-1-size)); line-height: var(--type-display-1-line-height); font-weight: 700; white-space: nowrap; }
-.footer-row { display: flex; justify-content: space-between; gap: 2rem; margin-top: 70px; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
-.footer-links { display: flex; gap: 2rem; }
-.footer-meta { margin-top: 28px; font-size: var(--type-body-normal-size); font-style: italic; line-height: var(--type-body-normal-line-height); }
+.site-footer .site-footer {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 160px var(--gutter) 80px;
+  container-type: inline-size;
+}
+
+.footer-title {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-roboto);
+  font-size: 16cqw;
+  line-height: var(--type-display-1-line-height);
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 70px;
+  font-size: var(--type-body-normal-size);
+  line-height: var(--type-body-normal-line-height);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.footer-links a {
+  overflow-wrap: anywhere;
+}
+
+.footer-meta {
+  margin-top: 28px;
+  font-size: var(--type-body-normal-size);
+  font-style: italic;
+  line-height: var(--type-body-normal-line-height);
+}
 
 .index-page { background: var(--dark); color: var(--cloud); }
 .index-main { width: 100%; max-width: 1920px; margin: 0 auto; padding: 80px var(--gutter); }
@@ -156,7 +198,12 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   32.77%, 100% { opacity: 1; translate: 0 0; }
 }
 .project-list { display: grid; gap: 148px; }
-.index-project { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); gap: 24px; align-items: top; }
+.index-project {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
 .index-project.reverse { grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); }
 .index-project.reverse .project-image { order: 2; }
 .project-image { aspect-ratio: 957 / 513; overflow: hidden; border-radius: 4px; }
@@ -300,7 +347,6 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .project-gallery .wide { aspect-ratio: 1468.227 / 863.744; }
   .project-gallery .split { gap: 35px; }
   .project-gallery .split img { height: 858px; }
-  .footer-title { font-size: clamp(237px, calc(237px + (100vw - 1440px) * .191667), 329px); }
 }
 
 @media (max-width: 760px) {
@@ -351,17 +397,33 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .contact-info span:first-child { flex: 0 0 88px; }
   .contact-info a { flex: 0 0 131px; }
   .contact-info span:last-child { flex: 0 0 85px; }
-  .site-footer {
-    width: 100%;
-    max-width: 1920px;
-    margin: 0 auto;
+  ..site-footer {
     padding: 160px var(--gutter) 80px;
-    container-type: inline-size;
   }
-  .footer-title { font-size: 64px; line-height: 66px; font-weight: 400; white-space: normal; }
-  .footer-row { flex-direction: column; margin-top: 50px; font-size: 16px; }
-  .footer-links { gap: 16px; }
-  .footer-meta { font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
+
+  .footer-title {
+    font-size: clamp(40px, 18cqw, 64px);
+    line-height: 1.03;
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    margin-top: 50px;
+    font-size: 16px;
+  }
+
+  .footer-links {
+
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-meta {
+    font-size: var(--type-body-small-size);
+    line-height: var(--type-body-small-line-height);
+  }
   .index-main { padding-top: 64px; }
   .index-title { height: 61px; margin-bottom: 72px; font-family: "Roboto", sans-serif; font-size: 32px; line-height: 38px; }
   .index-word { left: 0; top: 0; }
