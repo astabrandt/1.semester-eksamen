@@ -157,7 +157,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   32.77%, 100% { opacity: 1; translate: 0 0; }
 }
 .project-list { display: grid; gap: 148px; }
-.index-project { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); gap: 24px; align-items: top; }
+.index-project { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr); gap: 24px; align-items: start; }
 .index-project.reverse { grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); }
 .index-project.reverse .project-image { order: 2; }
 .project-image { aspect-ratio: 957 / 513; overflow: hidden; border-radius: 4px; }
