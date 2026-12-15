@@ -217,7 +217,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-02-main .project-gallery > img:nth-child(2) { aspect-ratio: 1059 / 541; }
 .project-02-main .project-gallery > img:nth-child(3) { aspect-ratio: 1059 / 882; }
 .project-02-main .project-gallery > img:nth-child(4) { aspect-ratio: 1059 / 845; }
-.project-02-main .project-gallery > img:nth-child(2) { background: var(--white); }
+.project-02-main .project-gallery img[src$="p2-4.png"] { background: var(--white); }
 .project-03-main .project-gallery > img:nth-child(1) { aspect-ratio: 1059 / 561; }
 .project-03-main .project-gallery > img:nth-child(2) { aspect-ratio: 1059 / 641; }
 .project-03-main .project-gallery > img:nth-child(3) { aspect-ratio: 1059 / 839; }
@@ -360,6 +360,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .dark-page .site-header nav { background: var(--dark); }
   .site-header.nav-open .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 3; background: rgb(32 32 32 / 24%); }
   .site-header.nav-open nav { position: fixed; top: 60px; right: auto; left: 50%; translate: -50% 0; width: min(320px, calc(100vw - 48px)); height: min(300px, calc(100dvh - 60px)); min-height: 0; padding: 24px; align-items: stretch; gap: 24px; overflow: auto; background: var(--cloud); color: var(--ink); border-radius: 20px; transform-origin: 50% 50%; animation: mobile-nav-open 240ms cubic-bezier(.2, .8, .2, 1) both; }
+  .site-header.nav-open nav a,
+  .site-header.nav-open .nav-heading > span { color: var(--ink); }
   .site-header.nav-open .nav-heading { display: flex; align-items: center; justify-content: space-between; flex: 0 0 44px; width: 100%; }
   .site-header.nav-open .nav-heading > span { font: 400 16px/18px var(--font-roboto); }
   .site-header.nav-open .nav-close { display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
