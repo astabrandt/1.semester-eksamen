@@ -12,6 +12,8 @@
   --coal-subtle: #d7d7d7;
   --text-on-dark: #fbfbfb;
   --text-project-01: #eeeeee;
+  --hero-hello-offset: -500.135681px;
+  --hero-social-offset: 600px;
   --gutter: clamp(24px, calc(24px + (100vw - 760px) * 56 / 680), 80px);
   --font-roboto: "Roboto", sans-serif;
   --font-playfair: "Playfair Display", serif;
@@ -72,8 +74,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .nav-heading, .nav-close { display: none; }
 .dark-page .site-header { color: var(--cloud); }
 
-.js main > section, .js main > article { opacity: 0; transform: translateY(24px); }
-.js main > section.is-visible, .js main > article.is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
+.js main > section:not(.hero), .js main > article { opacity: 0; transform: translateY(24px); }
+.js main > section:not(.hero).is-visible, .js main > article.is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
 .js .index-main > section { opacity: 1; transform: none; }
 .js main img:not(.portrait) { opacity: 0; transform: translateY(24px); }
 .js main img:not(.portrait).is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
@@ -83,44 +85,27 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .hero-title { justify-self: start; width: fit-content; margin: 0; writing-mode: vertical-rl; transform: rotate(0deg); transform-origin: 0 0; font-size: clamp(170px, 23.6vw, var(--type-display-2-size)); line-height: 0.8; font-weight: 700; letter-spacing: 0; }
 .hero-title { color: var(--accent-main); }
 .hero-copy { align-self: end; text-align: right; padding-bottom: 0; }
-.hero-name { margin: 0; font-size: clamp(48px, 6.65vw, 96px); line-height: 98px; font-weight: 400; color: transparent; }
-.hero-copy h2 { margin: 16px 0 147px; font-size: clamp(24px, 2.22vw, var(--type-body-large-size)); line-height: var(--type-body-large-line-height); font-weight: 400; color: transparent; }
-.social-links { display: flex; gap: 98px; justify-content: flex-end; font-size: var(--type-body-medium-size); line-height: var(--type-body-medium-line-height); opacity: .2; }
+.hero-name { margin: 0; font-size: clamp(48px, 6.65vw, 96px); line-height: 98px; font-weight: 400; color: var(--ink); }
+.hero-copy h2 { margin: 16px 0 147px; font-size: clamp(24px, 2.22vw, var(--type-body-large-size)); line-height: var(--type-body-large-line-height); font-weight: 400; color: var(--ink); }
+.hero-word { display: inline-block; }
+.social-links { display: flex; gap: 98px; justify-content: flex-end; font-size: var(--type-body-medium-size); line-height: var(--type-body-medium-line-height); }
+.js .hero-title { opacity: .2; filter: blur(60px); scale: 1.2; translate: var(--hero-hello-offset) 0; }
+.js .hero-name, .js .hero-copy h2 { color: transparent; translate: 0 200px; }
+.js .hero-word { opacity: .2; filter: blur(60px); }
+.js .social-links { opacity: .2; translate: var(--hero-social-offset) 0; }
 
-@keyframes hero-hello-slide {
-  0%, 19.806% { translate: -500.138855px 0; animation-timing-function: step-end; }
-  19.807%, 100% { translate: 0 0; }
+@keyframes hero-name-colour {
+  0%, 16.537% { color: transparent; }
+  45.514% { color: var(--ink); }
+  100% { color: var(--ink); }
 }
-@keyframes hero-name-rise {
-  0%, 16.537% { translate: 0 200px; color: transparent; }
-  31.182% { translate: 0 0; }
-  42.092% { color: var(--ink); }
-  100% { translate: 0 0; color: var(--ink); }
+@keyframes hero-subtitle-colour {
+  0%, 25.6% { color: transparent; }
+  57.346% { color: var(--ink); }
+  100% { color: var(--ink); }
 }
-@keyframes hero-subtitle-rise {
-  0%, 25.537% { translate: 0 200px; color: transparent; }
-  49.849% { translate: 0 0; }
-  49.874% { color: var(--ink); }
-  100% { translate: 0 0; color: var(--ink); }
-}
-@keyframes hero-social-enter {
-  0%, 44.222% { translate: 600px 0; opacity: .2; }
-  63.691% { translate: 0 0; }
-  71.741% { opacity: 1; }
-  100% { translate: 0 0; opacity: 1; }
-}
-@keyframes hero-mobile-subtitle-rise {
-  0%, 13.557% { translate: 0 200px; color: transparent; }
-  36.299%, 100% { translate: 0 0; color: var(--ink); }
-}
-@keyframes hero-mobile-social-enter {
-  0%, 28.717% { translate: 1500px 0; opacity: .2; }
-  46.928%, 100% { translate: 0 0; opacity: 1; }
-}
-.hero-title { animation: hero-hello-slide 5s linear both; }
-.hero-name { animation: hero-name-rise 5s linear both; }
-.hero-copy h2 { animation: hero-subtitle-rise 5s linear both; }
-.social-links { animation: hero-social-enter 5s linear both; }
+.js .hero-name { animation: hero-name-colour 5s linear both; }
+.js .hero-copy h2 { animation: hero-subtitle-colour 5s linear both; }
 .intro { width: 100%; max-width: 1920px; margin: 0 auto; padding: 80px var(--gutter); }
 .intro h2, .contact h2 { margin: 0; font-size: clamp(42px, 4.45vw, var(--type-header-1-size)); line-height: var(--type-header-1-line-height); font-weight: 400; }
 .serif { font-family: var(--font-playfair); font-style: italic; }
@@ -374,9 +359,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .hero-copy { min-width: 0; flex: 1; margin: 0; padding: 0; }
   .hero-name { display: block; font-size: 36px; line-height: 40px; white-space: nowrap; }
   .hero-copy h2 { margin: 32px 0; font-size: var(--type-body-medium-size); line-height: var(--type-body-medium-line-height); }
-  .hero-title { animation: hero-hello-slide 5s linear both; }
-  .hero-copy h2 { animation: hero-mobile-subtitle-rise 5s linear infinite; }
-  .social-links { gap: 24px; font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); animation: hero-mobile-social-enter 5s linear infinite; }
+  :root { --hero-hello-offset: -177.8px; --hero-social-offset: 100vw; }
+  .social-links { gap: 24px; font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
   .intro, .contact, .site-footer, .index-main, .project-main, .about-main { padding-left: var(--gutter); padding-right: var(--gutter); }
   .intro { padding-top: 64px; }
   .intro h2 { font-family: var(--font-roboto); font-size: var(--type-header-3-size); line-height: var(--type-header-3-line-height); }

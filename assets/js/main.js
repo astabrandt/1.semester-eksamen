@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const revealTargets = document.querySelectorAll('main > section, main > article, .index-project, main img:not(.portrait)');
+  const revealTargets = document.querySelectorAll('main > section:not(.hero), main > article, .index-project, main img:not(.portrait)');
   if (!('IntersectionObserver' in window)) {
     revealTargets.forEach((target) => target.classList.add('is-visible'));
   } else {
@@ -96,33 +96,126 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroTitle = document.querySelector('.hero-title');
-  if (heroTitle && !reduceMotion) {
-    const loop = window.matchMedia('(max-width: 760px)').matches;
-    const runSpring = () => {
-      const start = performance.now();
-      let position = 1.2;
-      let velocity = 0;
-      let lastStep = start;
-      const frame = (now) => {
-        const elapsed = Math.min((now - start) / 1000, 2.5);
-        const stepCount = Math.max(1, Math.floor((now - lastStep) / 8.333));
-        for (let i = 0; i < stepCount; i += 1) {
-          const acceleration = (80 * (1 - position)) - (20 * velocity);
-          velocity += acceleration / 120;
-          position += velocity / 120;
+  const hero = document.querySelector('.hero');
+  const heroTitle = hero?.querySelector('.hero-title');
+  const heroNameWords = [...(hero?.querySelectorAll('.hero-name .hero-word') || [])];
+  const heroSubtitleWords = [...(hero?.querySelectorAll('.hero-copy h2 .hero-word') || [])];
+  const heroName = hero?.querySelector('.hero-name');
+  const heroSubtitle = hero?.querySelector('.hero-copy h2');
+  const socialLinks = hero?.querySelector('.social-links');
+  const heroTimeline = {
+    duration: 5000,
+    helloEffect: 2558.608,
+    helloPosition: 1013.55,
+    nameStart: 826.84,
+    nameStagger: 472.453,
+    nameDuration: 2362.267,
+    subtitleStart: 1266.337,
+    subtitleStagger: 383.958,
+    subtitleDuration: 1919.791,
+  };
+  const cubicBezierProgress = (time, x1, y1, x2, y2) => {
+    let low = 0;
+    let high = 1;
+    for (let index = 0; index < 16; index += 1) {
+      const t = (low + high) / 2;
+      const inverse = 1 - t;
+      const x = (3 * inverse * inverse * t * x1) + (3 * inverse * t * t * x2) + (t * t * t);
+      if (x < time) low = t;
+      else high = t;
+    }
+    const t = (low + high) / 2;
+    const inverse = 1 - t;
+    return (3 * inverse * inverse * t * y1) + (3 * inverse * t * t * y2) + (t * t * t);
+  };
+  const clampedBezier = (elapsed, start, end, x1, y1, x2, y2) => {
+    if (elapsed <= start) return 0;
+    if (elapsed >= end) return 1;
+    return cubicBezierProgress((elapsed - start) / (end - start), x1, y1, x2, y2);
+  };
+  const socialOpacityProgress = (elapsed) => {
+    if (elapsed <= 2231.6) return 0;
+    if (elapsed >= 4645.45) return 1;
+    const time = (elapsed - 2231.6) / 2413.85;
+    const value = 1 - (Math.exp(-time * 11.1803) * (Math.cos(time * 0.1581) + (70.7054 * Math.sin(time * 0.1581))));
+    return Math.max(0, Math.min(1, value));
+  };
+  const springProgress = (elapsed, duration) => {
+    if (elapsed <= 0) return 0;
+    if (elapsed >= duration) return 1;
+    let position = 0;
+    let velocity = 0;
+    const steps = Math.ceil((elapsed / 1000) * 120);
+    const step = 1 / 120;
+    for (let index = 0; index < steps; index += 1) {
+      const acceleration = (80 * (1 - position)) - (20 * velocity);
+      velocity += acceleration * step;
+      position += velocity * step;
+    }
+    return Math.max(0, Math.min(1, position));
+  };
+  const setWordState = (word, elapsed, start, duration) => {
+    const progress = springProgress(elapsed - start, duration);
+    word.style.opacity = String(0.2 + (0.8 * progress));
+    word.style.filter = `blur(${60 * (1 - progress)}px)`;
+  };
+  if (hero && heroTitle) {
+    if (reduceMotion) {
+      heroTitle.style.opacity = '1';
+      heroTitle.style.filter = 'none';
+      heroTitle.style.scale = '1';
+      heroTitle.style.translate = '0 0';
+      if (heroName) heroName.style.translate = '0 0';
+      if (heroSubtitle) heroSubtitle.style.translate = '0 0';
+      heroNameWords.forEach((word) => { word.style.opacity = '1'; word.style.filter = 'none'; word.style.translate = '0 0'; });
+      heroSubtitleWords.forEach((word) => { word.style.opacity = '1'; word.style.filter = 'none'; word.style.translate = '0 0'; });
+      if (socialLinks) { socialLinks.style.opacity = '1'; socialLinks.style.translate = '0 0'; }
+    } else {
+      const helloOffset = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-hello-offset')) || -500.135681;
+      const socialOffset = getComputedStyle(hero).getPropertyValue('--hero-social-offset').trim() || '600px';
+      const socialOffsetPx = socialOffset.endsWith('vw')
+        ? (parseFloat(socialOffset) * window.innerWidth) / 100
+        : parseFloat(socialOffset);
+      const startedAt = performance.now();
+      const renderHero = (now) => {
+        const elapsed = Math.min(now - startedAt, heroTimeline.duration);
+        const helloProgress = springProgress(elapsed, heroTimeline.helloEffect);
+        const helloPositionProgress = Math.min(1, elapsed / heroTimeline.helloPosition);
+        heroTitle.style.opacity = String(0.2 + (0.8 * helloProgress));
+        heroTitle.style.filter = `blur(${60 * (1 - helloProgress)}px)`;
+        heroTitle.style.scale = String(1.2 - (0.2 * helloProgress));
+        heroTitle.style.translate = `${helloOffset * (1 - helloPositionProgress)}px 0`;
+        if (heroName) {
+          const movement = clampedBezier(elapsed, 826.85, 1657.15, .7, -.4, .4, 1.4);
+          heroName.style.translate = `0 ${200 * (1 - movement)}px`;
         }
-        lastStep = now;
-        const progress = Math.min(1, elapsed / 2.5);
-        heroTitle.style.opacity = String(0.2 + (0.8 * progress));
-        heroTitle.style.filter = `blur(${60 * (1 - progress)}px)`;
-        heroTitle.style.scale = String(position);
-        if (elapsed < 2.5) requestAnimationFrame(frame);
-        else if (loop) window.setTimeout(runSpring, 2500);
+        if (heroSubtitle) {
+          const movement = clampedBezier(elapsed, 1837, 2865.7, .7, -.4, .4, 1.4);
+          heroSubtitle.style.translate = `0 ${200 * (1 - movement)}px`;
+        }
+        heroNameWords.forEach((word, index) => setWordState(word, elapsed, heroTimeline.nameStart + (index * heroTimeline.nameStagger), heroTimeline.nameDuration));
+        heroSubtitleWords.forEach((word, index) => setWordState(word, elapsed, heroTimeline.subtitleStart + (index * heroTimeline.subtitleStagger), heroTimeline.subtitleDuration));
+        if (socialLinks) {
+          const translateProgress = clampedBezier(elapsed, 2211.1, 3933.35, .898, -.427, 0, 1.357);
+          const opacityProgress = socialOpacityProgress(elapsed);
+          socialLinks.style.translate = `${socialOffsetPx * (1 - translateProgress)}px 0`;
+          socialLinks.style.opacity = String(0.2 + (0.8 * opacityProgress));
+        }
+        if (elapsed < heroTimeline.duration) requestAnimationFrame(renderHero);
+        else {
+          heroTitle.style.opacity = '1';
+          heroTitle.style.filter = 'none';
+          heroTitle.style.scale = '1';
+          heroTitle.style.translate = '0 0';
+          if (heroName) heroName.style.translate = '0 0';
+          if (heroSubtitle) heroSubtitle.style.translate = '0 0';
+          heroNameWords.forEach((word) => { word.style.opacity = '1'; word.style.filter = 'none'; word.style.translate = '0 0'; });
+          heroSubtitleWords.forEach((word) => { word.style.opacity = '1'; word.style.filter = 'none'; word.style.translate = '0 0'; });
+          if (socialLinks) { socialLinks.style.opacity = '1'; socialLinks.style.translate = '0 0'; }
+        }
       };
-      requestAnimationFrame(frame);
-    };
-    runSpring();
+      requestAnimationFrame(renderHero);
+    }
   }
 
   const worksScroll = document.querySelector('[data-selected-works-scroll]');
