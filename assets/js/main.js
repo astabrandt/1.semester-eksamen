@@ -16,12 +16,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const mobileNavigation = window.matchMedia('(max-width: 760px)');
   const navigationHeaders = [...document.querySelectorAll('.site-header')];
+  const setBackgroundInert = (header, inert) => {
+    [...document.body.children].forEach((element) => {
+      if (element !== header && element.tagName !== 'SCRIPT') element.inert = inert;
+    });
+    const brand = header.querySelector('.brand');
+    if (brand) brand.inert = inert;
+  };
   const syncNavigationAccessibility = (header) => {
     const nav = header.querySelector('nav');
+    const backdrop = header.querySelector('.nav-backdrop');
     if (!nav) return;
-    const hidden = mobileNavigation.matches && !header.classList.contains('nav-open');
+    const open = header.classList.contains('nav-open');
+    const hidden = mobileNavigation.matches && !open;
     nav.setAttribute('aria-hidden', String(hidden));
     nav.inert = hidden;
+    if (backdrop) {
+      backdrop.hidden = !open;
+      backdrop.setAttribute('aria-hidden', String(!open));
+    }
+    setBackgroundInert(header, open);
   };
   const closeNavigation = (header, restoreFocus = true) => {
     const toggle = header.querySelector('.menu-toggle');
@@ -31,15 +45,15 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.querySelector('.visually-hidden').textContent = 'Open navigation';
     }
     syncNavigationAccessibility(header);
-    if (restoreFocus && toggle) toggle.focus();
+    if (restoreFocus && toggle && mobileNavigation.matches) toggle.focus();
   };
   const openNavigation = (header, toggle) => {
     header.classList.add('nav-open');
     toggle.setAttribute('aria-expanded', 'true');
     toggle.querySelector('.visually-hidden').textContent = 'Close navigation';
     syncNavigationAccessibility(header);
-    const firstLink = header.querySelector('nav a');
-    if (firstLink) window.requestAnimationFrame(() => firstLink.focus());
+    const close = header.querySelector('.nav-close');
+    if (close) window.requestAnimationFrame(() => close.focus());
   };
   navigationHeaders.forEach((header) => {
     const toggle = header.querySelector('.menu-toggle');
@@ -52,13 +66,15 @@ document.addEventListener('DOMContentLoaded', () => {
     header.querySelectorAll('nav a').forEach((link) => {
       link.addEventListener('click', () => closeNavigation(header, false));
     });
+    const close = header.querySelector('.nav-close');
+    if (close) close.addEventListener('click', () => closeNavigation(header));
   });
   document.addEventListener('keydown', (event) => {
     const header = document.querySelector('.site-header.nav-open');
     if (!header) return;
-    const toggle = header.querySelector('.menu-toggle');
+    const close = header.querySelector('.nav-close');
     const links = [...header.querySelectorAll('nav a')];
-    const focusable = [toggle, ...links].filter(Boolean);
+    const focusable = [close, ...links].filter(Boolean);
     if (event.key === 'Escape') {
       event.preventDefault();
       closeNavigation(header);
@@ -74,7 +90,10 @@ document.addEventListener('DOMContentLoaded', () => {
       focusable[0].focus();
     }
   });
-  window.addEventListener('resize', () => navigationHeaders.forEach(syncNavigationAccessibility));
+  window.addEventListener('resize', () => navigationHeaders.forEach((header) => {
+    if (!mobileNavigation.matches && header.classList.contains('nav-open')) closeNavigation(header, false);
+    syncNavigationAccessibility(header);
+  }));
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroTitle = document.querySelector('.hero-title');

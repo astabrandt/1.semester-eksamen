@@ -58,7 +58,10 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 40px var(--gutter); position: relative; z-index: 2; }
 .brand, .site-header nav a { font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); font-weight: 400; }
 .site-header nav { display: flex; justify-content: flex-end; gap: clamp(32px, 10.2vw, 147px); }
+.site-header nav .nav-links { display: flex; gap: clamp(32px, 10.2vw, 147px); }
 .menu-toggle { display: none; }
+.nav-backdrop { display: none; }
+.nav-heading, .nav-close { display: none; }
 .dark-page .site-header { color: var(--cloud); }
 
 .js main > section, .js main > article { opacity: 0; transform: translateY(24px); }
@@ -326,11 +329,11 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   html:not(.js) .menu-toggle { display: none; }
   .menu-toggle span:not(.visually-hidden) { display: block; width: 24px; height: 1px; background: currentColor; }
   @keyframes mobile-nav-open {
-    0% { transform: scale(.033885); animation-timing-function: step-end; }
-    44.651% { transform: scale(1); }
+    0% { transform: scale(.92); }
     100% { transform: scale(1); }
   }
   .site-header nav { position: absolute; right: var(--gutter); top: 68px; z-index: 4; flex-direction: column; align-items: flex-end; gap: 16px; padding: 16px; background: var(--paper); box-shadow: 0 8px 24px rgb(0 0 0 / 12%); }
+  .site-header nav .nav-links { flex-direction: row; gap: 16px; }
   html.js .site-header:not(.nav-open) nav {
     display: none;
   }
@@ -339,12 +342,14 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   }
   html:not(.js) .site-header nav { display: flex; position: static; flex-direction: row; padding: 0; box-shadow: none; }
   .dark-page .site-header nav { background: var(--dark); }
-  .site-header.nav-open nav { top: 0; right: 0; width: 320px; height: 300px; min-height: 300px; padding: 24px; align-items: stretch; gap: 8px; overflow: clip; background: var(--cloud); color: var(--ink); border-radius: 20px; transform-origin: 50% 50%; animation: mobile-nav-open 2s linear both; }
-  .site-header.nav-open nav::before { content: "Asta Brandt"; height: 44px; display: flex; align-items: center; margin-bottom: 16px; font: 400 16px/18px var(--font-roboto); }
+  .site-header.nav-open .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 3; background: rgb(32 32 32 / 24%); }
+  .site-header.nav-open nav { position: fixed; top: 60px; right: auto; left: 50%; translate: -50% 0; width: min(320px, calc(100vw - 48px)); height: min(300px, calc(100dvh - 60px)); min-height: 0; padding: 24px; align-items: stretch; gap: 24px; overflow: auto; background: var(--cloud); color: var(--ink); border-radius: 20px; transform-origin: 50% 50%; animation: mobile-nav-open 240ms cubic-bezier(.2, .8, .2, 1) both; }
+  .site-header.nav-open .nav-heading { display: flex; align-items: center; justify-content: space-between; flex: 0 0 44px; width: 100%; }
+  .site-header.nav-open .nav-heading > span { font: 400 16px/18px var(--font-roboto); }
+  .site-header.nav-open .nav-close { display: flex; align-items: center; justify-content: center; flex: 0 0 48px; width: 48px; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+  .site-header.nav-open .nav-close span { display: block; font: 400 12px/18px var(--font-roboto); transform: rotate(45deg); }
+  .site-header.nav-open nav .nav-links { display: flex; flex-direction: column; gap: 8px; width: 100%; }
   .site-header.nav-open nav a { display: flex; align-items: center; height: 56px; font-size: 24px; line-height: normal; }
-  .site-header.nav-open .menu-toggle { position: absolute; top: 24px; right: 24px; z-index: 5; width: 48px; height: 44px; margin: 0; padding: 0; color: var(--ink); }
-  .site-header.nav-open .menu-toggle span:not(.visually-hidden) { display: none; }
-  .site-header.nav-open .menu-toggle::before { content: "+"; display: block; font: 400 24px/18px var(--font-roboto); transform: rotate(45deg); }
   .hero { min-height: 378px; padding: 32px var(--gutter) 64px; display: flex; gap: 24px; align-items: flex-end; overflow: clip; }
   .hero-title { width: 125px; flex: 0 0 125px; font-size: 121.081px; line-height: 149px; font-weight: 400; position: static; }
   .hero-copy { min-width: 0; flex: 1; margin: 0; padding: 0; }
