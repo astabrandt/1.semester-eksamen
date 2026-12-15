@@ -21,7 +21,7 @@
   --type-display-1-line-height: .71;
   --type-display-playfair-size: 238px;
   --type-display-playfair-line-height: 1.86;
-  --type-footer-title-size: 212px;
+  --type-footer-title-size: 291px;
   --type-footer-title-line-height: .71;
   --type-header-0-size: 96px;
   --type-header-0-line-height: 98px;
@@ -61,6 +61,12 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .brand, .site-header nav a { font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); font-weight: 400; }
 .site-header nav { display: flex; justify-content: flex-end; gap: clamp(32px, 10.2vw, 147px); }
 .site-header nav .nav-links { display: flex; gap: clamp(32px, 10.2vw, 147px); }
+.site-header nav a, .footer-links a, .text-link { color: var(--ink); }
+.site-header nav a:hover, .footer-links a:hover, .text-link:hover { color: var(--accent-main); text-decoration-color: var(--accent-main); }
+.site-header nav a:active, .footer-links a:active, .text-link:active { color: var(--accent-hover); text-decoration-color: var(--accent-hover); }
+.dark-page .site-header nav a, .dark-page .footer-links a, .dark-page .project-copy a { color: var(--text-on-dark); }
+.dark-page .site-header nav a:hover, .dark-page .footer-links a:hover, .dark-page .project-copy a:hover { color: var(--cloud); text-decoration-color: var(--cloud); }
+.dark-page .site-header nav a:active, .dark-page .footer-links a:active, .dark-page .project-copy a:active { color: var(--coal-subtle); text-decoration-color: var(--coal-subtle); }
 .menu-toggle { display: none; }
 .nav-backdrop { display: none; }
 .nav-heading, .nav-close { display: none; }
