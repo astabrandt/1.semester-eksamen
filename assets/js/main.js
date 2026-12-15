@@ -82,7 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const range = Math.max(1, worksScroll.offsetHeight - window.innerHeight);
     const progress = clamp(-worksScroll.getBoundingClientRect().top / range, 0, 1);
     const mobile = window.innerWidth <= 760;
-    const scale = panel.clientWidth / (mobile ? 402 : 1440);
+    const referenceWidth = mobile ? 402 : 1440;
+    const referenceHeight = mobile ? 1273 : 1024;
+    const scale = Math.min(panel.clientWidth / referenceWidth, panel.clientHeight / referenceHeight);
     if (mobile) {
       selected.style.left = `${24 * scale}px`;
       selected.style.top = `${interpolate(88, 48, progress) * scale}px`;
