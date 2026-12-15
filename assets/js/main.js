@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const sections = document.querySelectorAll('main > section, main > article, .index-project');
+  const revealTargets = document.querySelectorAll('main > section, main > article, .index-project, main img:not(.portrait)');
   if (!('IntersectionObserver' in window)) {
-    sections.forEach((section) => section.classList.add('is-visible'));
+    revealTargets.forEach((target) => target.classList.add('is-visible'));
   } else {
     const observer = new IntersectionObserver((entries, instance) => {
       entries.forEach((entry) => {
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, { threshold: 0.12 });
-    sections.forEach((section) => observer.observe(section));
+    revealTargets.forEach((target) => observer.observe(target));
   }
 
   document.querySelectorAll('.menu-toggle').forEach((toggle) => {

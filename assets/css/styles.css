@@ -64,6 +64,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .js main > section, .js main > article { opacity: 0; transform: translateY(24px); }
 .js main > section.is-visible, .js main > article.is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
 .js .index-main > section { opacity: 1; transform: none; }
+.js main img:not(.portrait) { opacity: 0; transform: translateY(24px); }
+.js main img:not(.portrait).is-visible { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
 
 .landing { overflow-x: clip; }
 .hero { min-height: min(815px, max(520px, calc(100svh - 108px))); max-width: 1920px; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: 15vw; align-items: end; }
@@ -174,11 +176,14 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-main { width: 100%; max-width: 1920px; margin: 0 auto; padding: 80px var(--gutter) 0; }
 .project-hero { min-height: 262px; display: grid; grid-template-columns: 36px minmax(0, 594px); column-gap: clamp(24px, calc(24px + (100vw - 760px) * 375 / 680), 399px); align-items: start; }
 .project-number { align-self: center; font-size: var(--type-body-large-size); line-height: var(--type-body-large-line-height); }
-.project-hero-copy { min-width: 0; }
+.project-hero-copy { min-width: 0; width: 100%; max-width: 594px; }
 .project-kicker { margin: 2px 0 0; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
 .project-kicker strong, .project-kicker em { display: block; }
 .project-title { margin: 8px 0 0; max-width: none; text-align: left; font-family: var(--font-roboto); font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); font-weight: 700; }
-.project-hero > .project-copytext { grid-column: 2; max-width: 516px; margin: 24px 0 0; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
+.project-hero-copy .project-copytext { margin: 2px 0 0; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
+.project-copytext p { margin: 0; }
+.project-01-main .project-hero-copy,
+.project-03-main .project-hero-copy { max-width: 516px; }
 .project-01-main .project-hero { min-height: 262px; }
 .project-02-main .project-hero { min-height: 318px; }
 .project-03-main .project-hero { min-height: 178px; }
@@ -198,6 +203,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-03-main .project-gallery > img:nth-child(2) { aspect-ratio: 1059 / 641; }
 .project-03-main .project-gallery > img:nth-child(3) { aspect-ratio: 1059 / 839; }
 .project-03-main .project-gallery > img:nth-child(4) { aspect-ratio: 1059 / 696; }
+.project-03-main .project-gallery > img:nth-child(2) { background: var(--white); }
 .about-main {
   width: 100%;
   max-width: 1920px;
@@ -389,7 +395,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .project-hero { min-height: 0; display: block; padding: 40px 0; }
   .project-number { font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
   .project-hero-copy { margin-top: 24px; }
-  .project-hero > .project-copytext { margin: 24px 0 0; max-width: none; }
+  .project-hero-copy { max-width: none; }
+  .project-hero-copy .project-copytext { margin-top: 0; }
   .project-kicker { margin-top: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
   .project-kicker em { font-size: var(--type-body-small-size); }
   .project-title { margin: 0 0 4px; text-align: left; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
@@ -431,4 +438,5 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .js main > section, .js main > article { opacity: 1; transform: none; }
+  .js main img:not(.portrait) { opacity: 1; transform: none; }
 }
