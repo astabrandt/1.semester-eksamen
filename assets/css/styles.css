@@ -1,3 +1,43 @@
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/roboto-regular-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/roboto-bold-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/roboto-italic-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/roboto-bold-italic-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-italic-400.woff2") format("woff2");
+}
+
 :root {
   --paper: #fbfbfb;
   --ink: #202020;
@@ -23,7 +63,7 @@
   --type-display-1-line-height: .71;
   --type-display-playfair-size: 238px;
   --type-display-playfair-line-height: 1.86;
-  --type-footer-title-size: 291px;
+  --type-footer-title-size: 238px;
   --type-footer-title-line-height: .71;
   --type-header-0-size: 96px;
   --type-header-0-line-height: 98px;
@@ -137,7 +177,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .contact-info span:last-child { flex: 0 1 clamp(85px, 19.296875cqw, 247px); }
 .site-footer { display: block; width: 100%; max-width: 1920px; margin: 0 auto; padding: 160px var(--gutter) 80px; container-type: inline-size; }
 .landing + .site-footer .footer-title { color: var(--accent-main); }
-.footer-title { margin: 0; font-size: min(var(--type-footer-title-size), 16.45cqw); line-height: var(--type-footer-title-line-height); font-weight: 700; white-space: nowrap; }
+.footer-title { margin: 0; font-size: 18.65cqw; line-height: var(--type-footer-title-line-height); font-weight: 700; white-space: nowrap; }
 .footer-row { display: flex; justify-content: space-between; gap: 2rem; margin-top: 70px; font-size: clamp(16px, 1.86cqw, var(--type-body-normal-size)); line-height: clamp(18px, 2.17cqw, var(--type-body-normal-line-height)); }
 .footer-links { display: flex; gap: 2rem; }
 .footer-meta { margin-top: 28px; font-size: clamp(12px, 1.86cqw, var(--type-body-normal-size)); font-style: italic; line-height: clamp(18px, 2.17cqw, var(--type-body-normal-line-height)); }
@@ -151,7 +191,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .index-word, .index-of-work { display: block; position: absolute; }
 .index-word { animation: index-word-enter 5s both cubic-bezier(.7, -.4, .06, 1.469); }
 .index-word { left: 0; top: 0; }
-.index-of-work { left: 149px; top: 54px; margin-left: 0; font-family: "Playfair Display", serif; font-style: italic; animation: index-of-work-enter 5s both cubic-bezier(.7, -.4, .06, 1.47); }
+.index-of-work { left: 149px; top: 54px; margin-left: 0; font-family: var(--font-playfair); font-style: italic; animation: index-of-work-enter 5s both cubic-bezier(.7, -.4, .06, 1.47); }
 @keyframes index-word-enter { 0% { translate: -236px 0; } 10%, 100% { translate: 0 0; } }
 @keyframes index-of-work-enter { 0%, 8.417% { translate: -356px 0; } 18.417%, 100% { translate: 0 0; } }
 .index-project { opacity: 1; transform: none; }
@@ -403,9 +443,9 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .footer-meta { font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
   .project-page .footer-meta { color: var(--cloud); }
   .index-main { padding-top: 64px; }
-  .index-title { height: 61px; margin-bottom: 72px; font-family: "Roboto", sans-serif; font-size: 32px; line-height: 38px; }
+  .index-title { height: 61px; margin-bottom: 72px; font-family: var(--font-roboto); font-size: 32px; line-height: 38px; }
   .index-word { left: 0; top: 0; }
-  .index-of-work { left: 68px; top: 22px; font-family: "Playfair Display", serif; font-style: italic; }
+  .index-of-work { left: 68px; top: 22px; font-family: var(--font-playfair); font-style: italic; }
   .project-list { gap: 72px; }
   .index-project, .index-project.reverse { grid-template-columns: 1fr; gap: 20px; }
   .index-project.reverse .project-image { order: 0; }
