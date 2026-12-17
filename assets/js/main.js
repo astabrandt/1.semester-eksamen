@@ -234,10 +234,13 @@ document.addEventListener('DOMContentLoaded', () => {
     element.style.height = `${interpolate(values.start[2], values.end[2], progress) * scale}px`;
     element.style.borderRadius = `${interpolate(values.start[3], values.end[3], progress) * scale}px`;
   };
+
+  const about = document.querySelector('[data-intro]');
   const updateWorks = () => {
     framePending = false;
     const range = Math.max(1, worksScroll.offsetHeight - window.innerHeight);
-    const progress = clamp(-worksScroll.getBoundingClientRect().top / range, 0, 1);
+    const aboutHeight = about ? about.getBoundingClientRect().height : 800;
+    const progress = clamp(-(worksScroll.getBoundingClientRect().top - aboutHeight) / range, 0, 1); //clamp(-worksScroll.getBoundingClientRect().top / range, 0, 1);
     const mobile = window.innerWidth <= 760;
     const referenceWidth = mobile ? 402 : 1440;
     const referenceHeight = mobile ? 1273 : 1024;
