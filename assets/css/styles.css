@@ -241,7 +241,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-01-main .project-gallery .split img:last-child { aspect-ratio: 301 / 619; }
 .project-02-main .project-gallery > img:nth-child(1) { aspect-ratio: 1059 / 508; }
 .project-02-main .project-gallery > img:nth-child(2) { aspect-ratio: 1059 / 541; }
-.project-02-main .project-gallery > img:nth-child(3) { aspect-ratio: 1059 / 882; }
+.project-02-main .project-gallery > img:nth-child(3)
 .project-02-main .project-gallery > img:nth-child(4) { aspect-ratio: 1059 / 845; }
 .project-02-main .project-gallery img[src$="p2-4.png"] { background: var(--white); }
 .project-03-main .project-gallery > img:nth-child(1) { aspect-ratio: 1059 / 561; }
@@ -367,6 +367,13 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-visible-content strong, .project-details strong { display: block; font-weight: 700; }
 .project-details p + p { margin-top: 18px; }
 .disclosure-button { display: none; }
+.project-details { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 200ms ease-in-out, opacity 200ms ease-in-out; }
+.project-description.is-expanded .project-details { max-height: 3000px; opacity: 1; }
+.project-description.is-expanded .disclosure-button-open,
+.project-description:not(.is-expanded) .disclosure-button-close { display: none; }
+.js .disclosure-button { display: block; margin: 18px 0 0; padding: 0; border: 0; background: transparent; color: var(--text-on-dark); font: 400 16px/18px var(--font-roboto); text-align: left; cursor: pointer; transition: color 200ms ease-in-out, opacity 200ms ease-in-out; }
+.js .disclosure-button:hover, .js .disclosure-button:focus-visible { color: var(--cloud-darker, #f1f1f1); text-decoration: underline; text-underline-offset: .18em; }
+html:not(.js) .project-details { max-height: none; overflow: visible; opacity: 1; }
 
 @media (width <= 760px) {
   .site-header { padding: 24px var(--gutter); }
@@ -441,7 +448,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
     padding: 160px var(--gutter) 80px;
     container-type: inline-size;
   }
-  .footer-title { font-size: min(119px, 16.45cqw); line-height: .8; font-weight: 400; white-space: nowrap; }
+  .footer-title { font-size: min(119px, 18.56cqw); line-height: .8; font-weight: 700; white-space: nowrap; }
   .footer-row { flex-direction: column; margin-top: 50px; font-size: 16px; }
   .footer-links { gap: 16px; flex-wrap: wrap; }
   .footer-links a { overflow-wrap: anywhere; }
@@ -469,14 +476,9 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .project-description .project-title { margin-bottom: 0; }
   .project-description .project-copytext { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 18px; }
   .project-description .project-copytext p { margin: 0; }
-  .project-details { display: flex; flex-direction: column; gap: 18px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 200ms ease-in-out, opacity 200ms ease-in-out; }
-  .project-description.is-expanded .project-details { max-height: 3000px; opacity: 1; }
+  .project-details { display: flex; flex-direction: column; gap: 18px; }
   .project-description.is-expanded .project-visible-content { display: flex; flex-direction: column; gap: 18px; }
-  .project-description.is-expanded .disclosure-button-open { display: none; }
-  .project-description:not(.is-expanded) .disclosure-button-close { display: none; }
-  .js .disclosure-button { display: block; align-self: flex-start; margin: 0; padding: 0; border: 0; background: transparent; color: var(--cloud); font: 400 16px/18px var(--font-roboto); text-align: left; cursor: pointer; transition: color 200ms ease-in-out, opacity 200ms ease-in-out; }
-  .js .disclosure-button:hover, .js .disclosure-button:focus-visible { color: var(--cloud-darker, #f1f1f1); text-decoration: underline; text-underline-offset: .18em; }
-  html:not(.js) .project-details { max-height: none; opacity: 1; overflow: visible; }
+  .js .disclosure-button { align-self: flex-start; }
   .project-kicker { margin-top: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
   .project-kicker em { font-size: var(--type-body-small-size); }
   .project-title { margin: 0 0 4px; text-align: left; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }

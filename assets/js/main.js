@@ -218,25 +218,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const disclosureQuery = window.matchMedia('(max-width: 760px)');
   const disclosures = [...document.querySelectorAll('[data-disclosure]')];
   const syncDisclosure = (disclosure, expanded) => {
     const details = disclosure.querySelector('.project-details');
     const buttons = [...disclosure.querySelectorAll('.disclosure-button')];
     disclosure.classList.toggle('is-expanded', expanded);
-    if (details) details.setAttribute('aria-hidden', String(disclosureQuery.matches && !expanded));
+    if (details) details.setAttribute('aria-hidden', String(!expanded));
     buttons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
   };
   disclosures.forEach((disclosure) => {
-    syncDisclosure(disclosure, !disclosureQuery.matches);
+    syncDisclosure(disclosure, false);
     disclosure.querySelectorAll('.disclosure-button').forEach((button) => {
-      button.addEventListener('click', () => syncDisclosure(disclosure, button.classList.contains('disclosure-button-open')));
+      button.addEventListener('click', () => {
+        const expanding = button.classList.contains('disclosure-button-open');
+        syncDisclosure(disclosure, expanding);
+        if (!expanding) {
+          const openButton = disclosure.querySelector('.disclosure-button-open');
+          openButton?.focus({ preventScroll: true });
+        }
+      });
     });
   });
-  const syncDisclosureViewport = () => disclosures.forEach((disclosure) => {
-    syncDisclosure(disclosure, !disclosureQuery.matches || disclosure.classList.contains('is-expanded'));
-  });
-  disclosureQuery.addEventListener?.('change', syncDisclosureViewport);
 
   const worksScroll = document.querySelector('[data-selected-works-scroll]');
   if (!worksScroll || reduceMotion) return;
