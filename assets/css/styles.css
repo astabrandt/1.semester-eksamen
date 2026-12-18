@@ -176,7 +176,8 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 /*.contact-info a { flex: 0 1 clamp(131px, 29.0625cqw, 372px); }*/
 .contact-info span:last-child { flex: 0 1 clamp(85px, 19.296875cqw, 247px); }
 .site-footer { display: block; width: 100%; max-width: 1920px; margin: 0 auto; padding: 160px var(--gutter) 80px; container-type: inline-size; }
-.landing + .site-footer .footer-title { color: var(--accent-main); }
+.landing + .site-footer .footer-title,
+.about-main + .site-footer .footer-title { color: var(--accent-main); }
 .footer-title { margin: 0; font-size: 18.65cqw; line-height: var(--type-footer-title-line-height); font-weight: 700; white-space: nowrap; }
 .footer-row { display: flex; justify-content: space-between; gap: 2rem; margin-top: 70px; font-size: clamp(16px, 1.86cqw, var(--type-body-normal-size)); line-height: clamp(18px, 2.17cqw, var(--type-body-normal-line-height)); }
 .footer-links { display: flex; gap: 2rem; }
@@ -219,14 +220,14 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-main { width: 100%; max-width: 1920px; margin: 0 auto; padding: 80px var(--gutter) 0; }
 .project-hero { min-height: 262px; display: grid; grid-template-columns: 36px minmax(0, 594px); column-gap: clamp(24px, calc(24px + (100vw - 760px) * 375 / 680), 399px); align-items: start; }
 .project-number { align-self: start; font-size: var(--type-body-large-size); line-height: var(--type-body-large-line-height); }
-.project-hero-copy { min-width: 0; width: 100%; max-width: 594px; }
+.project-hero-copy { min-width: 0; width: 100%; max-width: 848px; }
 .project-kicker { margin: 2px 0 0; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
 .project-kicker strong, .project-kicker em { display: block; }
 .project-title { margin: 8px 0 0; max-width: none; text-align: left; font-family: var(--font-roboto); font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); font-weight: 700; }
 .project-hero-copy .project-copytext { margin: 2px 0 0; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }
 .project-copytext p { margin: 0; }
 .project-01-main .project-hero-copy,
-.project-03-main .project-hero-copy { max-width: 516px; }
+.project-03-main .project-hero-copy { max-width: 848px; }
 .project-01-main .project-hero { min-height: 262px; }
 .project-02-main .project-hero { min-height: 318px; }
 .project-03-main .project-hero { min-height: 178px; }
@@ -362,6 +363,10 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
 .project-page .project-copytext, .project-page .project-kicker, .project-page .project-title { color: var(--cloud); }
 .project-page .site-footer { color: var(--text-on-dark); }
 .project-01-main .project-number, .project-01-main .project-copytext, .project-01-main .project-kicker, .project-01-main .project-title { color: var(--text-project-01); }
+.project-description { width: 100%; }
+.project-visible-content strong, .project-details strong { display: block; font-weight: 700; }
+.project-details p + p { margin-top: 18px; }
+.disclosure-button { display: none; }
 
 @media (width <= 760px) {
   .site-header { padding: 24px var(--gutter); }
@@ -405,7 +410,7 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .intro, .contact, .site-footer, .index-main, .project-main, .about-main { padding-left: var(--gutter); padding-right: var(--gutter); }
   .intro { padding-top: 64px; }
   .intro h2 { font-family: var(--font-roboto); font-size: var(--type-header-3-size); line-height: var(--type-header-3-line-height); }
-  .intro h2 .serif, .contact h2 .serif { color: inherit; }
+  .intro h2 .serif, .contact h2 .serif { color: var(--accent-main); }
   .intro h2 .serif { font-style: italic; }
   .intro-body { margin-top: 40px; font-size: var(--type-body-medium-size); line-height: var(--type-body-medium-line-height); }
   .text-link { font-size: var(--type-body-medium-size); line-height: var(--type-body-medium-line-height); }
@@ -460,6 +465,18 @@ body:not(.dark-page) a:hover { color: var(--accent-hover); text-decoration-color
   .project-hero-copy { margin-top: 24px; }
   .project-hero-copy { max-width: none; }
   .project-hero-copy .project-copytext { margin-top: 0; }
+  .project-description { display: flex; flex-direction: column; gap: 18px; }
+  .project-description .project-title { margin-bottom: 0; }
+  .project-description .project-copytext { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 18px; }
+  .project-description .project-copytext p { margin: 0; }
+  .project-details { display: flex; flex-direction: column; gap: 18px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 200ms ease-in-out, opacity 200ms ease-in-out; }
+  .project-description.is-expanded .project-details { max-height: 3000px; opacity: 1; }
+  .project-description.is-expanded .project-visible-content { display: flex; flex-direction: column; gap: 18px; }
+  .project-description.is-expanded .disclosure-button-open { display: none; }
+  .project-description:not(.is-expanded) .disclosure-button-close { display: none; }
+  .js .disclosure-button { display: block; align-self: flex-start; margin: 0; padding: 0; border: 0; background: transparent; color: var(--cloud); font: 400 16px/18px var(--font-roboto); text-align: left; cursor: pointer; transition: color 200ms ease-in-out, opacity 200ms ease-in-out; }
+  .js .disclosure-button:hover, .js .disclosure-button:focus-visible { color: var(--cloud-darker, #f1f1f1); text-decoration: underline; text-underline-offset: .18em; }
+  html:not(.js) .project-details { max-height: none; opacity: 1; overflow: visible; }
   .project-kicker { margin-top: 0; font-size: var(--type-body-small-size); line-height: var(--type-body-small-line-height); }
   .project-kicker em { font-size: var(--type-body-small-size); }
   .project-title { margin: 0 0 4px; text-align: left; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }

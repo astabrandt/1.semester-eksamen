@@ -218,6 +218,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const disclosureQuery = window.matchMedia('(max-width: 760px)');
+  const disclosures = [...document.querySelectorAll('[data-disclosure]')];
+  const syncDisclosure = (disclosure, expanded) => {
+    const details = disclosure.querySelector('.project-details');
+    const buttons = [...disclosure.querySelectorAll('.disclosure-button')];
+    disclosure.classList.toggle('is-expanded', expanded);
+    if (details) details.setAttribute('aria-hidden', String(disclosureQuery.matches && !expanded));
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(expanded)));
+  };
+  disclosures.forEach((disclosure) => {
+    syncDisclosure(disclosure, !disclosureQuery.matches);
+    disclosure.querySelectorAll('.disclosure-button').forEach((button) => {
+      button.addEventListener('click', () => syncDisclosure(disclosure, button.classList.contains('disclosure-button-open')));
+    });
+  });
+  const syncDisclosureViewport = () => disclosures.forEach((disclosure) => {
+    syncDisclosure(disclosure, !disclosureQuery.matches || disclosure.classList.contains('is-expanded'));
+  });
+  disclosureQuery.addEventListener?.('change', syncDisclosureViewport);
+
   const worksScroll = document.querySelector('[data-selected-works-scroll]');
   if (!worksScroll || reduceMotion) return;
   const panel = worksScroll.querySelector('.selected-works');
