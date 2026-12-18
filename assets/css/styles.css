@@ -407,7 +407,7 @@ html:not(.js) .project-details { max-height: none; overflow: visible; opacity: 1
   .site-header.nav-open nav .nav-links { display: flex; flex-direction: column; gap: 8px; width: 100%; }
   .site-header.nav-open nav a { display: flex; align-items: center; height: 56px; font-size: 24px; line-height: normal; }
   .hero { min-height: 378px; padding: 32px var(--gutter) 64px; display: flex; gap: 24px; align-items: flex-end; overflow: clip; }
-  .hero-title { width: 125px; flex: 0 0 125px; font-size: 121.081px; line-height: 149px; font-weight: 400; position: static; }
+  .hero-title { width: 125px; flex: 0 0 125px; font-size: 121.081px; line-height: 149px; font-weight: 700; position: static; }
   .hero-title { color: var(--accent-main); }
   .hero-copy { min-width: 0; flex: 1; margin: 0; padding: 0; }
   .hero-name { display: block; font-size: 36px; line-height: 40px; white-space: nowrap; }
