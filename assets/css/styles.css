@@ -489,7 +489,7 @@ html:not(.js) .project-details { max-height: none; overflow: visible; opacity: 1
   /*.project-copytext { max-width: none; margin: 48px auto; font-size: var(--type-body-normal-size); line-height: var(--type-body-normal-line-height); }*/
   .about-main { padding-top: 64px; }
   .about-hero { min-height: 190px; }
-  .about-word { font-size: var(--type-header-1-size); line-height: var(--type-header-1-line-height); font-weight: 400; }
+  .about-word { font-size: var(--type-header-1-size); line-height: var(--type-header-1-line-height); font-weight: 700; }
   .about-name { font-size: var(--type-header-1-size); line-height: var(--type-header-1-line-height); }
   .about-word, .about-name { animation-duration: 3.28907s; animation-iteration-count: infinite; }
   .about-content { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 42px; }
